@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+.font-bengali-serif {
+  font-family: 'Tiro Bangla', serif;
+}
+
+.font-stamp {
+  font-family: 'Cinzel', 'Playfair Display', serif;
+}
+
+/* Vintage paper background textures */
+.stamp-paper-bg {
+  background-color: #fcf9f2;
+  background-image: 
+    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.6) 0%, rgba(243, 235, 218, 0.4) 100%),
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(160, 130, 90, 0.02) 2px, rgba(160, 130, 90, 0.02) 4px);
+}
+
+/* Vintage stamp guilloche subtle overlay */
+.guilloche-pattern {
+  background-color: #f7faf7;
+  background-image: radial-gradient(#15803d 0.75px, transparent 0.75px), radial-gradient(#047857 0.75px, #f7faf7 0.75px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* Red vintage ink seal effect */
+.red-ink-seal {
+  position: relative;
+  border-radius: 9999px;
+  mix-blend-mode: multiply;
+}
+
+/* Hide scrollbar for clean horizontal chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

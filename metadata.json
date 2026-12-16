@@ -1,0 +1,6 @@
+{
+  "name": "২০২৬-এর পাপ মোচন ও ২০২৭-এর শপথপত্র",
+  "description": "১০০ টাকার নন-জুডিশিয়াল স্ট্যাম্পে ২০২৬ সালের মজার পাপ মোচন ও ২০২৭ সালের শপথনামা তৈরি এবং ডাউনলোড করার অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
