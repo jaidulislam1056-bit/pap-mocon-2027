@@ -35,12 +35,18 @@ export function DeveloperSection() {
           <div className="absolute bottom-0 left-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left">
-            {/* Developer Avatar / Icon */}
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-emerald-600 to-stone-800 p-1 shrink-0 shadow-lg flex items-center justify-center">
-              <div className="w-full h-full rounded-xl bg-stone-900 flex flex-col items-center justify-center text-amber-300">
-                <Coffee className="w-8 h-8 sm:w-10 sm:h-10 text-amber-400 animate-bounce" />
-                <span className="text-[10px] font-bold text-stone-300 mt-1">Jaidul Islam</span>
-              </div>
+            {/* Developer Real Photo Logo */}
+            <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-emerald-500 via-amber-400 to-emerald-700 p-1 shrink-0 shadow-xl overflow-hidden group">
+              <img
+                src="/assets/aistudio/my_image_b56a73de.jpeg"
+                alt="Jaidul Islam (জাইদুল ইসলাম)"
+                className="w-full h-full object-cover rounded-xl"
+                loading="eager"
+              />
+              <div
+                className="absolute bottom-1.5 right-1.5 bg-emerald-500 border-2 border-stone-900 w-4 h-4 rounded-full shadow-sm"
+                title="Active Developer"
+              ></div>
             </div>
 
             {/* Developer Info & Buy Me a Tea Message */}

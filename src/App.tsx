@@ -111,10 +111,7 @@ export default function App() {
     if (!stampRef.current) return null;
     setIsDownloading(true);
 
-    const safeName = (formValues.fullName || 'stamped-affidavit')
-      .trim()
-      .replace(/\s+/g, '_');
-    const fileName = `২০২৬-পাপ-মোচন_${safeName}.png`;
+    const fileName = '2026-2027-stamp.jpg';
 
     try {
       // Make sure images and fonts are settled
@@ -136,12 +133,13 @@ export default function App() {
     }
   };
 
-  // Facebook share caption
+  // Facebook share caption with specified live Vercel URL
   const shareCaption = getShareCaption(
     formValues.fullName,
     formValues.nickname,
     allSins.length,
-    allPledges.length
+    allPledges.length,
+    'https://papmocon2027.vercel.app'
   );
 
   return (
@@ -195,7 +193,7 @@ export default function App() {
               ) : (
                 <>
                   <FileText className="w-4 h-4 text-amber-300" />
-                  <span>স্ট্যাম্প ডাউনলোড করুন</span>
+                  <span>JPG সেভ করুন</span>
                 </>
               )}
             </button>
@@ -318,7 +316,7 @@ export default function App() {
                 sins={allSins}
                 pledges={allPledges}
                 penaltyFeast={formValues.penaltyFeast}
-                appUrl="2026-sins.web.app"
+                appUrl="papmocon2027.vercel.app"
               />
             </div>
 
@@ -334,6 +332,7 @@ export default function App() {
                 isDownloading={isDownloading}
                 onEdit={() => setActiveMobileTab('form')}
                 shareCaption={shareCaption}
+                appUrl="https://papmocon2027.vercel.app"
               />
             </div>
           </div>

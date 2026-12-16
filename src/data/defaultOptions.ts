@@ -54,11 +54,7 @@ export function getShareCaption(
   appUrl?: string
 ): string {
   const displayTitle = title ? `(${title})` : '';
-  const url =
-    appUrl ||
-    (typeof window !== 'undefined'
-      ? window.location.href
-      : 'https://ais-pre-2dziucaq4errcbcstt6sbc-263529983875.asia-east1.run.app');
+  const url = appUrl || 'https://papmocon2027.vercel.app';
 
   const displayName = name.trim() || 'নাগরিক';
 
