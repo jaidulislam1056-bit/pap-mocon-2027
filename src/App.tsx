@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import confetti from 'canvas-confetti';
 import {
   DEFAULT_SINS,
@@ -11,11 +11,10 @@ import {
   getBengaliCurrentDate,
 } from './utils/bengaliNumerals';
 import { StampPaper } from './components/StampPaper';
-import { StampPaperHD } from './components/StampPaperHD';
 import { StampForm, FormValues } from './components/StampForm';
 import { ActionToolbar } from './components/ActionToolbar';
 import { DeveloperSection } from './components/DeveloperSection';
-import { downloadStampImage } from './utils/exportImage';
+import { downloadStampImage, StampRenderData } from './utils/exportImage';
 import {
   FileText,
   Sparkles,
@@ -23,58 +22,70 @@ import {
   Eye,
   PenTool,
   CheckCircle2,
+  RotateCcw,
 } from 'lucide-react';
 
-const STORAGE_KEY = 'bangla_affidavit_data_clean_2026';
+const createEmptyFormValues = (): FormValues => ({
+  fullName: '',
+  nickname: '',
+  selectedSins: [],
+  customSins: [],
+  selectedPledges: [],
+  customPledges: [],
+  penaltyFeast: PENALTY_FEASTS[0],
+});
+
+const generateNewSerialNumber = () => {
+  const randomDigits = Math.floor(1000 + Math.random() * 9000);
+  return `REG-2026-${toBengaliNumber(randomDigits)}`;
+};
 
 export default function App() {
-  // Random registration number
-  const [serialNumber] = useState(() => {
-    const randomDigits = Math.floor(1000 + Math.random() * 9000);
-    return `REG-2026-${toBengaliNumber(randomDigits)}`;
-  });
+  // Brand new registration number on every reload/mount
+  const [serialNumber, setSerialNumber] = useState(() => generateNewSerialNumber());
 
   // Dynamic Bengali date of stamp creation
-  const [dateBengali] = useState(() => getBengaliCurrentDate());
+  const [dateBengali, setDateBengali] = useState(() => getBengaliCurrentDate());
 
-  // Clean initial form state without dummy data
-  const [formValues, setFormValues] = useState<FormValues>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        return JSON.parse(saved);
-      }
-    } catch (e) {
-      // ignore
-    }
-    return {
-      fullName: '',
-      nickname: '',
-      selectedSins: [],
-      customSins: [],
-      selectedPledges: [],
-      customPledges: [],
-      penaltyFeast: PENALTY_FEASTS[0],
-    };
-  });
+  // PART 2: Always start with blank/empty initial state (no persistence)
+  const [formValues, setFormValues] = useState<FormValues>(createEmptyFormValues);
 
   // Mobile active tab: 'form' | 'preview'
   const [activeMobileTab, setActiveMobileTab] = useState<'form' | 'preview'>('form');
   const [isDownloading, setIsDownloading] = useState(false);
 
-  // Screen preview ref and dedicated 1080x1920 (9:16) HD export ref
   const stampRef = useRef<HTMLDivElement>(null);
-  const hdStampRef = useRef<HTMLDivElement>(null);
   const previewSectionRef = useRef<HTMLDivElement>(null);
 
-  // Save to localStorage
+  // Complete reset function
+  const resetToFreshState = useCallback(() => {
+    setFormValues(createEmptyFormValues());
+    setSerialNumber(generateNewSerialNumber());
+    setDateBengali(getBengaliCurrentDate());
+    setActiveMobileTab('form');
+  }, []);
+
+  // PART 2: Disable all state persistence & handle bfcache pageshow
   useEffect(() => {
+    // Clear any leftover cached keys from previous versions
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(formValues));
+      localStorage.removeItem('bangla_affidavit_data_clean_2026');
+      localStorage.removeItem('bangla_affidavit_data');
+      sessionStorage.clear();
     } catch (e) {
       // ignore
     }
-  }, [formValues]);
+
+    // Reset when restored from browser Back/Forward Cache (bfcache)
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        resetToFreshState();
+      }
+    };
+
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
+  }, [resetToFreshState]);
 
   // Combined list of sins and pledges
   const allSins = [...formValues.selectedSins, ...formValues.customSins];
@@ -104,26 +115,23 @@ export default function App() {
     }, 150);
   };
 
-  // High-reliability 9:16 Full HD download handler
+  // PART 1: Dedicated Canvas 2D JPG export (900 x 1350)
   const handleDownload = async () => {
-    // If on mobile form tab, switch to preview
-    if (activeMobileTab === 'form') {
-      setActiveMobileTab('preview');
-      await new Promise((resolve) => setTimeout(resolve, 150));
-    }
-
-    // Always prefer the dedicated 1080x1920 (9:16) Full HD node
-    const targetElement = hdStampRef.current || stampRef.current;
-    if (!targetElement) return null;
-
     setIsDownloading(true);
-    const fileName = '2026-2027-stamp.jpg';
+
+    const renderData: StampRenderData = {
+      fullName: formValues.fullName,
+      nickname: formValues.nickname,
+      dateBengali,
+      serialNumber,
+      sins: allSins,
+      pledges: allPledges,
+      penaltyFeast: formValues.penaltyFeast,
+      appUrl: 'https://papmocon2027.vercel.app',
+    };
 
     try {
-      // Allow DOM and fonts to settle
-      await new Promise((r) => setTimeout(r, 120));
-
-      const result = await downloadStampImage(targetElement, fileName);
+      const result = await downloadStampImage(renderData, 'papmocon-2027-stamp.jpg');
       if (result.success) {
         triggerConfetti();
         return result;
@@ -178,8 +186,17 @@ export default function App() {
             <span>১০০% বিনোদনমূলক ও শেয়ারযোগ্য</span>
           </div>
 
-          {/* Zone 3: Primary Action */}
+          {/* Zone 3: Primary Action & Reset */}
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={resetToFreshState}
+              title="নতুন করে শুরু করুন"
+              className="p-2 text-stone-600 hover:text-stone-900 hover:bg-stone-100 rounded-xl transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+
             <button
               type="button"
               onClick={() => {
@@ -279,9 +296,15 @@ export default function App() {
                   আপনার আসল নাম ও পছন্দের অপশনগুলো নির্বাচন করুন
                 </p>
               </div>
-              <span className="text-xs font-mono bg-stone-200 text-stone-700 px-2.5 py-1 rounded-md">
-                পাপ: {toBengaliNumber(allSins.length)} | শপথ: {toBengaliNumber(allPledges.length)}
-              </span>
+              <button
+                type="button"
+                onClick={resetToFreshState}
+                className="text-xs text-stone-600 hover:text-[#065f46] font-medium flex items-center gap-1 bg-stone-200/70 hover:bg-stone-200 px-2.5 py-1 rounded-md transition-colors cursor-pointer"
+                title="ফরম সম্পূর্ণ খালি করুন"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>রিসেট করুন</span>
+              </button>
             </div>
 
             <StampForm
@@ -306,12 +329,17 @@ export default function App() {
                   ১০০ টাকার নন-জুডিশিয়াল স্ট্যাম্প প্রিভিউ
                 </h2>
               </div>
-              <span className="text-xs text-stone-500 hidden sm:inline-block">
-                লাইভ প্রিভিউ • ১০০ টাকার নন-জুডিশিয়াল স্ট্যাম্প
-              </span>
+              <button
+                type="button"
+                onClick={resetToFreshState}
+                className="text-xs text-stone-600 hover:text-stone-900 flex items-center gap-1 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>নতুন হলফনামা তৈরি করুন</span>
+              </button>
             </div>
 
-            {/* The Actual Non-Judicial Stamp Paper Component for screen display */}
+            {/* The Actual Non-Judicial Stamp Paper Component (max-width: 420px, CSS Grid bottom row with zero overlap) */}
             <div className="overflow-x-auto pb-2 flex justify-center">
               <StampPaper
                 ref={stampRef}
@@ -347,33 +375,6 @@ export default function App() {
 
       {/* Developer Section: Jaidul Islam & Buy Me a Tea */}
       <DeveloperSection />
-
-      {/* Dedicated Off-screen 1080 x 1920 (9:16) Full HD rendering node for saving to gallery */}
-      <div
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: '-9999px',
-          width: '1080px',
-          height: '1920px',
-          overflow: 'hidden',
-          pointerEvents: 'none',
-          zIndex: -999,
-        }}
-        aria-hidden="true"
-      >
-        <StampPaperHD
-          ref={hdStampRef}
-          fullName={formValues.fullName}
-          nickname={formValues.nickname}
-          dateBengali={dateBengali}
-          serialNumber={serialNumber}
-          sins={allSins}
-          pledges={allPledges}
-          penaltyFeast={formValues.penaltyFeast}
-          appUrl="https://papmocon2027.vercel.app"
-        />
-      </div>
     </div>
   );
 }

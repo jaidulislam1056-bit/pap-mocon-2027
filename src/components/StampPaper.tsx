@@ -35,7 +35,7 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
       <div
         ref={ref}
         id="stamp-paper-node"
-        className="relative w-full max-w-[360px] sm:max-w-[440px] mx-auto p-2.5 sm:p-3.5 text-stone-900 shadow-xl select-none overflow-hidden rounded-sm"
+        className="relative w-full max-w-[420px] mx-auto p-2.5 sm:p-3.5 text-stone-900 shadow-xl select-none overflow-hidden rounded-sm"
         style={{
           boxSizing: 'border-box',
           fontFamily: "'Hind Siliguri', 'Tiro Bangla', sans-serif",
@@ -72,7 +72,7 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
 
         {/* Outer Authentic Legal Border */}
         <div className="border-[2px] border-[#065f46] p-1 rounded-xs relative z-1" style={{ backgroundColor: '#f6f4e6' }}>
-          <div className="border border-[#047857]/80 p-2 sm:p-3 relative" style={{ backgroundColor: '#f6f4e6' }}>
+          <div className="border border-[#047857]/80 p-2 sm:p-2.5 relative" style={{ backgroundColor: '#f6f4e6' }}>
             {/* Corner Ornaments */}
             <div className="absolute top-0.5 left-1 text-[#065f46] text-[9px] font-bold leading-none select-none">❖</div>
             <div className="absolute top-0.5 right-1 text-[#065f46] text-[9px] font-bold leading-none select-none">❖</div>
@@ -84,29 +84,29 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
               <img
                 src={EXACT_STAMP_HEADER_BASE64}
                 alt="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার - ১০০ টাকার নন-জুডিশিয়াল স্ট্যাম্প"
-                className="w-full h-auto object-contain block max-h-[110px] sm:max-h-[135px]"
+                className="w-full h-auto object-contain block max-h-[110px] sm:max-h-[125px]"
                 loading="eager"
               />
             </div>
 
             {/* Authentic Serial Row Matching Reference Image */}
-            <div className="flex items-center justify-between text-[9.5px] sm:text-[10.5px] font-bold text-stone-700 px-0.5 mb-1 font-bengali-serif">
+            <div className="flex items-center justify-between text-[9.5px] sm:text-[10px] font-bold text-stone-700 px-0.5 mb-1 font-bengali-serif">
               <span>গঙ ৩৭৩১১০১</span>
-              <span className="text-[#065f46] font-medium text-[9px] sm:text-[9.5px]">১০০ টাকার নন-জুডিশিয়াল স্ট্যাম্প</span>
+              <span className="text-[#065f46] font-medium text-[9px]">১০০ টাকার নন-জুডিশিয়াল স্ট্যাম্প</span>
             </div>
 
             {/* Sub-header Legal Banner */}
             <div className="bg-[#065f46] text-[#fdf8e7] px-2 py-0.5 rounded-xs text-center mb-1.5 shadow-xs">
-              <div className="text-[9px] sm:text-[10px] uppercase font-medium">
+              <div className="text-[9px] sm:text-[9.5px] uppercase font-medium">
                 গণ-মজা ও বর্ষশেষ অঙ্গীকার দলিল • নন-জুডিশিয়াল ডিজিটাল স্ট্যাম্প
               </div>
             </div>
 
             {/* Metadata Row: Serial Number & Date */}
-            <div className="flex items-center justify-between text-[9.5px] sm:text-[10.5px] text-[#065f46] font-semibold pb-1 border-b border-[#065f46]/35 mb-1.5 px-0.5">
+            <div className="flex items-center justify-between text-[9.5px] sm:text-[10px] text-[#065f46] font-semibold pb-1 border-b border-[#065f46]/35 mb-1.5 px-0.5">
               <div className="flex items-center gap-1">
                 <span className="text-stone-500 font-sans font-normal">দলিল নং:</span>
-                <span className="font-mono bg-emerald-50 text-emerald-950 px-1 py-0.5 rounded border border-emerald-300 text-[9px] sm:text-[10px]">
+                <span className="font-mono bg-emerald-50 text-emerald-950 px-1 py-0.5 rounded border border-emerald-300 text-[9px]">
                   {serialNumber}
                 </span>
               </div>
@@ -118,23 +118,30 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
 
             {/* Document Main Title */}
             <div className="text-center my-1.5">
-              <h1 className="text-xs sm:text-base font-bold text-[#065f46] tracking-tight border-b-2 border-[#065f46] inline-block pb-0.5">
+              <h1 className="text-xs sm:text-sm font-bold text-[#065f46] tracking-tight border-b-2 border-[#065f46] inline-block pb-0.5">
                 ২০২৬-এর পাপ মোচন ও ২০২৭-এর শপথপত্র
               </h1>
-              <p className="text-[9.5px] sm:text-[10.5px] text-stone-600 mt-0.5 italic">
+              <p className="text-[9px] sm:text-[10px] text-stone-600 mt-0.5 italic">
                 (বিজ্ঞ বিবেক, বন্ধুমহল ও বিবেকের আদালতের এজলাস)
               </p>
             </div>
 
-            {/* Formal Legal Preamble */}
+            {/* Formal Legal Preamble with overflow-wrap: anywhere and word-break: break-word */}
             <div
-              className="text-[10px] sm:text-[11px] leading-[1.42] text-stone-800 text-justify mb-2 p-1.5 sm:p-2 rounded border border-stone-200"
-              style={{ backgroundColor: 'rgba(255, 255, 255, 0.85)' }}
+              className="text-[10px] sm:text-[10.5px] leading-[1.42] text-stone-800 text-justify mb-2 p-1.5 rounded border border-stone-200"
+              style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.85)',
+                overflowWrap: 'anywhere',
+                wordBreak: 'break-word',
+              }}
             >
-              <p>
+              <p className="break-words">
                 আমি,{' '}
                 {hasName ? (
-                  <strong className="text-stone-950 font-bold underline decoration-[#065f46] underline-offset-2">
+                  <strong
+                    className="text-stone-950 font-bold underline decoration-[#065f46] underline-offset-2 break-words"
+                    style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}
+                  >
                     {displayName}
                   </strong>
                 ) : (
@@ -142,20 +149,27 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
                     [এখানে আপনার নাম প্রদর্শিত হবে]
                   </span>
                 )}{' '}
-                {displayNickname && <span className="font-medium text-[#047857]">{displayNickname}</span>}, 
+                {displayNickname && (
+                  <span
+                    className="font-medium text-[#047857] break-words"
+                    style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}
+                  >
+                    {displayNickname}
+                  </span>
+                )}, 
                 সজ্ঞানে ও সুস্থ মস্তিষ্কে এই মর্মে অঙ্গীকার করিতেছি যে, ২০২৬ সালে আমি নানাবিধ গুরুতর অথচ মজার অপরাধ 
                 করিয়াছি। অতঃপর নতুন বছর ২০২৭-এর প্রাক্কালে ক্ষমা প্রার্থনাপূর্বক নিম্নোক্ত শপথসমূহ গ্রহণ করিলাম:
               </p>
             </div>
 
             {/* Sins & Pledges Sections */}
-            <div className="space-y-1.5 text-[10px] sm:text-[11px] leading-[1.38]">
+            <div className="space-y-1.5 text-[9.5px] sm:text-[10.5px] leading-[1.38]">
               {/* Section 1: 2026 Sins */}
               <div
-                className="p-1.5 sm:p-2 rounded border border-amber-200"
+                className="p-1.5 rounded border border-amber-200"
                 style={{ backgroundColor: 'rgba(255, 251, 235, 0.95)' }}
               >
-                <div className="flex items-center gap-1 font-bold text-amber-950 text-[10px] sm:text-[11px] mb-1 border-b border-amber-200 pb-0.5">
+                <div className="flex items-center gap-1 font-bold text-amber-950 text-[9.5px] sm:text-[10.5px] mb-1 border-b border-amber-200 pb-0.5">
                   <span className="text-[#b45309]">১.</span>
                   <span>২০২৬ সালের ক্ষমাপ্রার্থনাকৃত অপরাধসমূহ (পাপের খতিয়ান):</span>
                 </div>
@@ -163,15 +177,20 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
                   <ul className="space-y-1 text-stone-800 pl-0.5">
                     {sins.map((sin, idx) => (
                       <li key={idx} className="flex items-start gap-1">
-                        <span className="font-bold text-amber-800 shrink-0 text-[9.5px]">
+                        <span className="font-bold text-amber-800 shrink-0 text-[9px] mt-0.5">
                           ({toBengaliNumber(idx + 1)})
                         </span>
-                        <span className="leading-snug">{sin}</span>
+                        <span
+                          className="leading-snug break-words"
+                          style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}
+                        >
+                          {sin}
+                        </span>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-stone-500 italic text-[9.5px] pl-0.5">
+                  <p className="text-stone-500 italic text-[9px] pl-0.5">
                     (বাম পাশের তালিকা থেকে আপনার ২০২৬ সালের ভুলসমূহ নির্বাচন করুন)
                   </p>
                 )}
@@ -179,10 +198,10 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
 
               {/* Section 2: 2027 Pledges */}
               <div
-                className="p-1.5 sm:p-2 rounded border border-emerald-200"
+                className="p-1.5 rounded border border-emerald-200"
                 style={{ backgroundColor: 'rgba(236, 253, 245, 0.95)' }}
               >
-                <div className="flex items-center gap-1 font-bold text-emerald-950 text-[10px] sm:text-[11px] mb-1 border-b border-emerald-200 pb-0.5">
+                <div className="flex items-center gap-1 font-bold text-emerald-950 text-[9.5px] sm:text-[10.5px] mb-1 border-b border-emerald-200 pb-0.5">
                   <span className="text-[#047857]">২.</span>
                   <span>২০২৭ সালের পবিত্র ও অলঙ্ঘনীয় সংকল্প (শপথনামা):</span>
                 </div>
@@ -190,15 +209,20 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
                   <ul className="space-y-1 text-stone-800 pl-0.5">
                     {pledges.map((pledge, idx) => (
                       <li key={idx} className="flex items-start gap-1">
-                        <span className="font-bold text-emerald-800 shrink-0 text-[9.5px]">
+                        <span className="font-bold text-emerald-800 shrink-0 text-[9px] mt-0.5">
                           ({toBengaliNumber(idx + 1)})
                         </span>
-                        <span className="leading-snug">{pledge}</span>
+                        <span
+                          className="leading-snug break-words"
+                          style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}
+                        >
+                          {pledge}
+                        </span>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-stone-500 italic text-[9.5px] pl-0.5">
+                  <p className="text-stone-500 italic text-[9px] pl-0.5">
                     (বাম পাশের তালিকা থেকে আপনার ২০২৭ সালের শপথসমূহ নির্বাচন করুন)
                   </p>
                 )}
@@ -206,80 +230,89 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
 
               {/* Mandatory Penalty Clause */}
               <div
-                className="p-1.5 sm:p-2 rounded border border-red-200 text-stone-900 text-[9.5px] sm:text-[10.5px] leading-snug"
-                style={{ backgroundColor: 'rgba(254, 242, 242, 0.95)' }}
+                className="p-1.5 rounded border border-red-200 text-stone-900 text-[9px] sm:text-[10px] leading-snug"
+                style={{
+                  backgroundColor: 'rgba(254, 242, 242, 0.95)',
+                  overflowWrap: 'anywhere',
+                  wordBreak: 'break-word',
+                }}
               >
                 <span className="font-bold text-red-900">দণ্ডবিধি ও জরিমানা শর্ত: </span>
-                <span>
+                <span
+                  className="break-words"
+                  style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}
+                >
                   {penaltyFeast || 'শপথ ভঙ্গ করিলে বন্ধুমহলে কাচ্চি বিরিয়ানি খাওয়াইতে বাধ্য থাকিব।'}
                 </span>
               </div>
             </div>
 
-            {/* Official Ratification Seal and Signatures Footer */}
-            <div className="mt-3 pt-1.5 border-t border-stone-300 relative">
-              {/* Circular Red Official Seal Stamp (Compact: 60px x 60px) */}
-              <div
-                className="absolute right-2 sm:right-4 -top-4 sm:-top-5 z-10 select-none pointer-events-none transform -rotate-10"
-                style={{ filter: 'drop-shadow(0 2px 3px rgba(220, 38, 38, 0.22))' }}
-              >
+            {/* Bottom Row: Witness | Red Seal | Signature (Grid layout with dedicated columns and ZERO overlap) */}
+            <div className="mt-3 pt-2 border-t border-stone-300 grid grid-cols-12 gap-1 sm:gap-2 items-center text-[9px] sm:text-[10px]">
+              {/* Left Column: Witness (col-span-4) */}
+              <div className="col-span-4 min-w-0">
+                <div className="h-5 flex items-end">
+                  <span className="text-stone-500 text-[8.5px] sm:text-[9px] italic font-serif truncate">
+                    (বিবেক ও বন্ধুমহল)
+                  </span>
+                </div>
+                <div className="border-t border-stone-400 pt-0.5 text-stone-600">
+                  <p className="font-semibold text-stone-800 text-[9px] sm:text-[9.5px] leading-tight truncate">সাক্ষী ও জামিনদার</p>
+                  <p className="text-[8px] sm:text-[8.5px] text-stone-500 leading-tight truncate">বিজ্ঞ বন্ধু আদালত</p>
+                </div>
+              </div>
+
+              {/* Center Column: Dedicated Red Seal (col-span-4, centered, ZERO overlap, NO negative margin) */}
+              <div className="col-span-4 flex items-center justify-center min-w-0">
                 <div
-                  className="w-[58px] h-[58px] sm:w-[66px] sm:h-[66px] rounded-full border-[2px] border-dashed border-red-600 p-0.5 flex items-center justify-center"
-                  style={{ backgroundColor: 'rgba(254, 242, 242, 0.55)' }}
+                  className="w-[52px] h-[52px] sm:w-[58px] sm:h-[58px] rounded-full border-[1.5px] border-dashed border-red-600 p-0.5 flex items-center justify-center transform -rotate-6 shrink-0 shadow-xs"
+                  style={{ backgroundColor: 'rgba(254, 242, 242, 0.7)' }}
                 >
-                  <div className="w-full h-full rounded-full border-[1.2px] border-red-600 flex flex-col items-center justify-center text-center p-0.5">
-                    <span className="text-[6px] sm:text-[7px] font-bold text-red-700">
+                  <div className="w-full h-full rounded-full border border-red-600 flex flex-col items-center justify-center text-center p-0.5">
+                    <span className="text-[5px] sm:text-[6px] font-bold text-red-700 leading-none">
                       ★ গণ আদালত ★
                     </span>
-                    <span className="text-[7.5px] sm:text-[8.5px] font-extrabold text-red-600 leading-tight">
+                    <span className="text-[6.5px] sm:text-[7.5px] font-extrabold text-red-600 leading-tight my-0.5">
                       সত্যায়িত ও<br />অনুমোদিত
                     </span>
-                    <span className="text-[6px] sm:text-[7px] font-mono text-red-700 font-bold mt-0.5">
+                    <span className="text-[5px] sm:text-[6px] font-mono text-red-700 font-bold leading-none">
                       ২০২৬-২০২৭
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* Signatures Area */}
-              <div className="grid grid-cols-2 gap-2 text-[9.5px] sm:text-[10.5px] mt-1 pt-0.5">
-                <div>
-                  <div className="h-6 flex items-end">
-                    <span className="text-stone-500 text-[9px] italic font-serif">
-                      (বিবেক ও বন্ধুমহল)
-                    </span>
-                  </div>
-                  <div className="border-t border-stone-400 pt-0.5 text-stone-600">
-                    <p className="font-semibold text-stone-800 text-[9.5px] sm:text-[10.5px]">সাক্ষী ও জামিনদার</p>
-                    <p className="text-[8.5px] text-stone-500">বিজ্ঞ বন্ধু আদালত</p>
-                  </div>
+              {/* Right Column: Signature (col-span-4, right aligned) */}
+              <div className="col-span-4 text-right min-w-0">
+                <div className="h-5 flex items-end justify-end">
+                  <span
+                    className="text-emerald-900 font-bold font-serif text-[10.5px] sm:text-[11.5px] border-b border-emerald-800 pb-0.5 truncate max-w-full"
+                    style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}
+                  >
+                    {displayName || 'স্বাক্ষর'}
+                  </span>
                 </div>
-
-                <div className="text-right">
-                  <div className="h-6 flex items-end justify-end">
-                    <span className="text-emerald-900 font-bold font-serif text-[11px] sm:text-xs border-b border-emerald-800 pb-0.5">
-                      {displayName || 'স্বাক্ষর'}
-                    </span>
-                  </div>
-                  <div className="border-t border-stone-400 pt-0.5 text-stone-600">
-                    <p className="font-semibold text-stone-800 text-[9.5px] sm:text-[10.5px]">হলফকারী / অপরাধীর স্বাক্ষর</p>
-                    <p className="text-[8.5px] text-stone-500">
-                      {displayNickname ? nickname : 'সজ্ঞানে স্বাক্ষরিত'}
-                    </p>
-                  </div>
+                <div className="border-t border-stone-400 pt-0.5 text-stone-600">
+                  <p className="font-semibold text-stone-800 text-[9px] sm:text-[9.5px] leading-tight truncate">হলফকারীর স্বাক্ষর</p>
+                  <p
+                    className="text-[8px] sm:text-[8.5px] text-stone-500 leading-tight truncate"
+                    style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}
+                  >
+                    {displayNickname ? nickname : 'সজ্ঞানে স্বাক্ষরিত'}
+                  </p>
                 </div>
               </div>
             </div>
 
             {/* Authentic Slogan from Reference Image at Bottom */}
             <div className="mt-2 pt-1.5 border-t border-stone-300 text-center">
-              <p className="text-[10px] sm:text-[11px] font-semibold text-stone-700 font-bengali-serif italic">
+              <p className="text-[9.5px] sm:text-[10.5px] font-semibold text-stone-700 font-bengali-serif italic">
                 “দেশপ্রেমের শপথ নিন, দুর্নীতিকে বিদায় দিন”
               </p>
             </div>
 
             {/* Bottom App Watermark */}
-            <div className="mt-1 text-center text-[8.5px] sm:text-[9.5px] text-stone-500 flex flex-col sm:flex-row items-center justify-between gap-0.5 opacity-80">
+            <div className="mt-1 text-center text-[8.5px] sm:text-[9px] text-stone-500 flex flex-col sm:flex-row items-center justify-between gap-0.5 opacity-80">
               <span>গণ-মজা ও অঙ্গীকার দলিল • ২০২৬-২০২৭</span>
               <span className="font-mono text-emerald-800 font-semibold">{appUrl}</span>
             </div>
