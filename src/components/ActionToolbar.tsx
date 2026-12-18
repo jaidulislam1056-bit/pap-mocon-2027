@@ -177,7 +177,7 @@ export function ActionToolbar({
         {/* Helpful Note Below Buttons as requested */}
         <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-stone-600 bg-stone-100/90 border border-stone-200/80 px-3 py-2 rounded-xl">
           <Info className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-          <span>ডাউনলোডের পর ফোনের <strong>Downloads / Gallery</strong> ফোল্ডারে JPG ছবিটি পাবেন।</span>
+          <span>ডাউনলোডের পর ফোনের <strong>Downloads / Gallery</strong> ফোল্ডারে ৯:১৬ সাইজের ফুল HD JPG ছবিটি পাবেন।</span>
         </div>
 
         {/* Secondary Row: Copy Caption & Edit Info */}

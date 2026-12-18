@@ -70,22 +70,18 @@ export function DeveloperSection() {
 
               <p className="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-xl">
                 এই অ্যাপ্লিকেশনটি যদি আপনার মুখে একটুখানি হাসি ফুটিয়ে থাকে বা ভালো লেগে থাকে, 
-                তবে ডেভেলপারকে এক কাপ চা/কফি খাওয়ার জন্য বিকাশ অথবা নগদে <strong className="text-amber-300">Send Money</strong> করতে পারেন। আপনার ছোট্ট ভালোবাসা নতুন ক্রিয়েটিভ কাজ করার অনেক বড় অনুপ্রেরণা! ❤️
+                তবে ডেভেলপারকে এক কাপ চা/কফি খাওয়ার জন্য বিকাশে <strong className="text-amber-300">Send Money</strong> করতে পারেন। আপনার ছোট্ট ভালোবাসা নতুন ক্রিয়েটিভ কাজ করার অনেক বড় অনুপ্রেরণা! ❤️
               </p>
 
-              {/* bKash & Nagad Box */}
+              {/* bKash Box */}
               <div className="pt-2">
                 <div className="bg-stone-900/90 border border-stone-700 p-3.5 sm:p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 shadow-inner">
-                  {/* Provider Badges & Number */}
+                  {/* Provider Badge & Number */}
                   <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center">
                       {/* bKash Badge */}
-                      <span className="px-2.5 py-1 rounded-lg bg-[#e2136e] text-white text-xs font-bold tracking-tight shadow-xs">
-                        বিকাশ
-                      </span>
-                      {/* Nagad Badge */}
-                      <span className="px-2.5 py-1 rounded-lg bg-[#f7941d] text-white text-xs font-bold tracking-tight shadow-xs">
-                        নগদ
+                      <span className="px-3 py-1.5 rounded-lg bg-[#e2136e] text-white text-xs font-bold tracking-tight shadow-xs">
+                        বিকাশ (bKash)
                       </span>
                     </div>
 

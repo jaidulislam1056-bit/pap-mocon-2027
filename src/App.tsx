@@ -8,8 +8,10 @@ import {
 } from './data/defaultOptions';
 import {
   toBengaliNumber,
+  getBengaliCurrentDate,
 } from './utils/bengaliNumerals';
 import { StampPaper } from './components/StampPaper';
+import { StampPaperHD } from './components/StampPaperHD';
 import { StampForm, FormValues } from './components/StampForm';
 import { ActionToolbar } from './components/ActionToolbar';
 import { DeveloperSection } from './components/DeveloperSection';
@@ -32,8 +34,8 @@ export default function App() {
     return `REG-2026-${toBengaliNumber(randomDigits)}`;
   });
 
-  // Bengali date as requested
-  const [dateBengali] = useState('১৬ ডিসেম্বর, ২০২৬');
+  // Dynamic Bengali date of stamp creation
+  const [dateBengali] = useState(() => getBengaliCurrentDate());
 
   // Clean initial form state without dummy data
   const [formValues, setFormValues] = useState<FormValues>(() => {
@@ -60,7 +62,9 @@ export default function App() {
   const [activeMobileTab, setActiveMobileTab] = useState<'form' | 'preview'>('form');
   const [isDownloading, setIsDownloading] = useState(false);
 
+  // Screen preview ref and dedicated 1080x1920 (9:16) HD export ref
   const stampRef = useRef<HTMLDivElement>(null);
+  const hdStampRef = useRef<HTMLDivElement>(null);
   const previewSectionRef = useRef<HTMLDivElement>(null);
 
   // Save to localStorage
@@ -100,24 +104,26 @@ export default function App() {
     }, 150);
   };
 
-  // High-reliability download handler
+  // High-reliability 9:16 Full HD download handler
   const handleDownload = async () => {
-    // If on mobile form tab, switch to preview first so element is visible
+    // If on mobile form tab, switch to preview
     if (activeMobileTab === 'form') {
       setActiveMobileTab('preview');
-      await new Promise((resolve) => setTimeout(resolve, 250));
+      await new Promise((resolve) => setTimeout(resolve, 150));
     }
 
-    if (!stampRef.current) return null;
-    setIsDownloading(true);
+    // Always prefer the dedicated 1080x1920 (9:16) Full HD node
+    const targetElement = hdStampRef.current || stampRef.current;
+    if (!targetElement) return null;
 
+    setIsDownloading(true);
     const fileName = '2026-2027-stamp.jpg';
 
     try {
-      // Make sure images and fonts are settled
+      // Allow DOM and fonts to settle
       await new Promise((r) => setTimeout(r, 120));
 
-      const result = await downloadStampImage(stampRef.current, fileName);
+      const result = await downloadStampImage(targetElement, fileName);
       if (result.success) {
         triggerConfetti();
         return result;
@@ -305,7 +311,7 @@ export default function App() {
               </span>
             </div>
 
-            {/* The Actual Non-Judicial Stamp Paper Component */}
+            {/* The Actual Non-Judicial Stamp Paper Component for screen display */}
             <div className="overflow-x-auto pb-2 flex justify-center">
               <StampPaper
                 ref={stampRef}
@@ -316,7 +322,7 @@ export default function App() {
                 sins={allSins}
                 pledges={allPledges}
                 penaltyFeast={formValues.penaltyFeast}
-                appUrl="papmocon2027.vercel.app"
+                appUrl="https://papmocon2027.vercel.app"
               />
             </div>
 
@@ -341,6 +347,33 @@ export default function App() {
 
       {/* Developer Section: Jaidul Islam & Buy Me a Tea */}
       <DeveloperSection />
+
+      {/* Dedicated Off-screen 1080 x 1920 (9:16) Full HD rendering node for saving to gallery */}
+      <div
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: '-9999px',
+          width: '1080px',
+          height: '1920px',
+          overflow: 'hidden',
+          pointerEvents: 'none',
+          zIndex: -999,
+        }}
+        aria-hidden="true"
+      >
+        <StampPaperHD
+          ref={hdStampRef}
+          fullName={formValues.fullName}
+          nickname={formValues.nickname}
+          dateBengali={dateBengali}
+          serialNumber={serialNumber}
+          sins={allSins}
+          pledges={allPledges}
+          penaltyFeast={formValues.penaltyFeast}
+          appUrl="https://papmocon2027.vercel.app"
+        />
+      </div>
     </div>
   );
 }

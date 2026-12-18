@@ -31,5 +31,5 @@ export function getBengaliCurrentDate(): string {
   const day = toBengaliNumber(now.getDate());
   const month = bengaliMonths[now.getMonth()];
   const year = toBengaliNumber(now.getFullYear());
-  return `${day} ${month}, ${year} খ্রিষ্টাব্দ`;
+  return `${day} ${month}, ${year}`;
 }

@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import { toBengaliNumber } from '../utils/bengaliNumerals';
-import { STAMP_HEADER_BASE64 } from '../assets/stampHeaderBase64';
+import { EXACT_STAMP_HEADER_BASE64 } from '../assets/exactStampHeaderBase64';
 
 export interface StampPaperProps {
   fullName: string;
@@ -23,7 +23,7 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
       sins,
       pledges,
       penaltyFeast = 'শপথ ভঙ্গ করিলে বন্ধুমহলে কাচ্চি বিরিয়ানি খাওয়াইতে বাধ্য থাকিব।',
-      appUrl = 'papmocon2027.vercel.app',
+      appUrl = 'https://papmocon2027.vercel.app',
     },
     ref
   ) => {
@@ -35,49 +35,90 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
       <div
         ref={ref}
         id="stamp-paper-node"
-        className="relative w-full max-w-[420px] sm:max-w-[540px] mx-auto p-3.5 sm:p-5 text-stone-900 shadow-xl select-none"
+        className="relative w-full max-w-[420px] sm:max-w-[540px] mx-auto p-3.5 sm:p-5 text-stone-900 shadow-xl select-none overflow-hidden"
         style={{
           boxSizing: 'border-box',
           fontFamily: "'Tiro Bangla', 'Hind Siliguri', serif",
-          backgroundColor: '#fdf8e7',
+          backgroundColor: '#f6f4e6',
           backgroundImage: `
-            radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.7) 0%, rgba(247, 239, 219, 0.5) 100%),
-            radial-gradient(rgba(6, 95, 70, 0.04) 1px, transparent 1px)
+            radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.75) 0%, rgba(246, 244, 230, 0.4) 100%),
+            radial-gradient(rgba(6, 95, 70, 0.035) 1px, transparent 1px)
           `,
           backgroundSize: '100% 100%, 12px 12px',
         }}
       >
-        {/* Outer Classic Double Green/Gold Stamp Border */}
-        <div className="border-[2.5px] border-[#065f46] p-1 rounded-xs" style={{ backgroundColor: '#fdf8e7' }}>
-          <div className="border-[1.5px] border-[#047857] p-2.5 sm:p-4 relative" style={{ backgroundColor: '#fdf8e7' }}>
+        {/* Authentic Center Watermark of Bangladesh Government Non-Judicial Stamp */}
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none opacity-[0.055] z-0 select-none"
+          style={{ width: '280px', height: '280px' }}
+        >
+          <svg viewBox="0 0 400 400" width="100%" height="100%" fill="none" stroke="#065f46">
+            <circle cx="200" cy="200" r="185" strokeWidth="4" />
+            <circle cx="200" cy="200" r="172" strokeWidth="2" strokeDasharray="6 4" />
+            <circle cx="200" cy="200" r="135" strokeWidth="2" />
+            <path id="watermark-curve-top-prev" d="M 65 200 A 135 135 0 0 1 335 200" fill="none" />
+            <path id="watermark-curve-bottom-prev" d="M 335 200 A 135 135 0 0 1 65 200" fill="none" />
+            <text fill="#065f46" fontSize="22" fontWeight="bold" letterSpacing="4">
+              <textPath href="#watermark-curve-top-prev" startOffset="50%" textAnchor="middle">
+                গণপ্রজাতন্ত্রী বাংলাদেশ
+              </textPath>
+            </text>
+            <text fill="#065f46" fontSize="18" fontWeight="bold" letterSpacing="6">
+              <textPath href="#watermark-curve-bottom-prev" startOffset="50%" textAnchor="middle">
+                ★ সরকার ★
+              </textPath>
+            </text>
+            <g transform="translate(140, 150) scale(0.6)" strokeWidth="3" fill="#065f46" fillOpacity="0.3">
+              <path d="M 100 20 C 80 50 85 90 100 110 C 115 90 120 50 100 20 Z" />
+              <path d="M 100 110 C 70 80 40 65 20 70 C 35 95 65 115 100 110 Z" />
+              <path d="M 100 110 C 130 80 160 65 180 70 C 165 95 135 115 100 110 Z" />
+              <path d="M 10 130 Q 55 115 100 130 T 190 130" strokeWidth="3" fill="none" />
+              <path d="M 25 145 Q 65 132 100 145 T 175 145" strokeWidth="2.5" fill="none" />
+              <circle cx="45" cy="35" r="4" fill="#065f46" />
+              <circle cx="65" cy="20" r="4" fill="#065f46" />
+              <circle cx="135" cy="20" r="4" fill="#065f46" />
+              <circle cx="155" cy="35" r="4" fill="#065f46" />
+            </g>
+          </svg>
+        </div>
+
+        {/* Outer Authentic Legal Border */}
+        <div className="border-[2px] border-[#065f46] p-1 rounded-xs relative z-1" style={{ backgroundColor: '#f6f4e6' }}>
+          <div className="border border-[#047857]/80 p-2.5 sm:p-4 relative" style={{ backgroundColor: '#f6f4e6' }}>
             {/* Corner Ornaments */}
             <div className="absolute top-1 left-1.5 text-[#065f46] text-[10px] font-bold leading-none select-none">❖</div>
             <div className="absolute top-1 right-1.5 text-[#065f46] text-[10px] font-bold leading-none select-none">❖</div>
             <div className="absolute bottom-1 left-1.5 text-[#065f46] text-[10px] font-bold leading-none select-none">❖</div>
             <div className="absolute bottom-1 right-1.5 text-[#065f46] text-[10px] font-bold leading-none select-none">❖</div>
 
-            {/* Official 100-Taka Bangladesh Non-Judicial Stamp Header Artwork */}
-            <div className="mb-2 rounded overflow-hidden border border-[#065f46] shadow-xs bg-[#eef7f2]">
+            {/* Exact Reference Bangladesh 100-Taka Non-Judicial Stamp Header Artwork */}
+            <div className="mb-1.5 rounded-xs overflow-hidden shadow-xs bg-[#eef7f2] border border-[#065f46]">
               <img
-                src={STAMP_HEADER_BASE64}
-                alt="১০০ টাকার নন-জুডিশিয়াল স্ট্যাম্প (BDT 100)"
-                className="w-full h-auto object-cover max-h-[125px] sm:max-h-[160px] block"
+                src={EXACT_STAMP_HEADER_BASE64}
+                alt="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার - ১০০ টাকার নন-জুডিশিয়াল স্ট্যাম্প"
+                className="w-full h-auto object-contain block max-h-[140px] sm:max-h-[160px]"
                 loading="eager"
               />
             </div>
 
+            {/* Authentic Serial Row Matching Reference Image */}
+            <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-bold text-stone-700 px-1 mb-1 font-bengali-serif tracking-wider">
+              <span>গঙ ৩৭৩১১০১</span>
+              <span className="text-[#065f46] font-medium text-[9.5px] sm:text-[10px]">১০০ টাকার নন-জুডিশিয়াল স্ট্যাম্প</span>
+            </div>
+
             {/* Sub-header Legal Banner */}
-            <div className="bg-[#065f46] text-[#fdf8e7] px-2.5 py-1 rounded text-center mb-2">
+            <div className="bg-[#065f46] text-[#fdf8e7] px-2.5 py-1 rounded-xs text-center mb-2 shadow-xs">
               <div className="text-[9.5px] sm:text-[11px] tracking-wider uppercase font-medium">
                 গণ-মজা ও বর্ষশেষ অঙ্গীকার দলিল • নন-জুডিশিয়াল ডিজিটাল স্ট্যাম্প
               </div>
             </div>
 
             {/* Metadata Row: Serial Number & Date */}
-            <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-[#065f46] font-semibold pb-1.5 border-b border-[#065f46] mb-2 px-0.5">
+            <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-[#065f46] font-semibold pb-1.5 border-b border-[#065f46]/40 mb-2 px-0.5">
               <div className="flex items-center gap-1">
                 <span className="text-stone-500 font-sans font-normal">দলিল নং:</span>
-                <span className="font-mono bg-emerald-50 text-emerald-900 px-1 py-0.5 rounded border border-emerald-300 text-[9.5px] sm:text-[10.5px]">
+                <span className="font-mono bg-emerald-50 text-emerald-950 px-1 py-0.5 rounded border border-emerald-300 text-[9.5px] sm:text-[10.5px]">
                   {serialNumber}
                 </span>
               </div>
@@ -100,7 +141,7 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
             {/* Formal Legal Preamble */}
             <div
               className="text-[11px] sm:text-xs leading-[1.45] text-stone-800 text-justify mb-2.5 p-2 sm:p-2.5 rounded border border-stone-200"
-              style={{ backgroundColor: 'rgba(250, 250, 249, 0.9)' }}
+              style={{ backgroundColor: 'rgba(255, 255, 255, 0.8)' }}
             >
               <p>
                 আমি,{' '}
@@ -114,7 +155,7 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
                   </span>
                 )}{' '}
                 {displayNickname && <span className="font-medium text-[#047857]">{displayNickname}</span>}, 
-                সজ্ঞানে ও সুস্থ মস্তিষ্কে এই মর্মে স্বীকার করিতেছি যে, ২০২৬ সালে আমি নানাবিধ গুরুতর অথচ মজার অপরাধ 
+                সজ্ঞানে ও সুস্থ মস্তিষ্কে এই মর্মে অঙ্গীকার করিতেছি যে, ২০২৬ সালে আমি নানাবিধ গুরুতর অথচ মজার অপরাধ 
                 করিয়াছি। অতঃপর নতুন বছর ২০২৭-এর প্রাক্কালে ক্ষমা প্রার্থনাপূর্বক নিম্নোক্ত শপথসমূহ গ্রহণ করিলাম:
               </p>
             </div>
@@ -123,12 +164,12 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
             <div className="space-y-2 text-[10.5px] sm:text-[11.5px] leading-[1.4]">
               {/* Section 1: 2026 Sins */}
               <div
-                className="p-2 sm:p-2.5 rounded-lg border border-amber-200"
+                className="p-2 sm:p-2.5 rounded border border-amber-200"
                 style={{ backgroundColor: 'rgba(255, 251, 235, 0.9)' }}
               >
                 <div className="flex items-center gap-1 font-bold text-amber-950 text-[10.5px] sm:text-[11.5px] mb-1.5 border-b border-amber-200 pb-0.5">
                   <span className="text-[#b45309]">১.</span>
-                  <span>২০২৬ সালের ক্ষমাপ্রার্থনাকৃত অপরাধসমূহ (পাপের তালিকা):</span>
+                  <span>২০২৬ সালের ক্ষমাপ্রার্থনাকৃত অপরাধসমূহ (পাপের খতিয়ান):</span>
                 </div>
                 {sins.length > 0 ? (
                   <ul className="space-y-1 text-stone-800 pl-0.5">
@@ -150,12 +191,12 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
 
               {/* Section 2: 2027 Pledges */}
               <div
-                className="p-2 sm:p-2.5 rounded-lg border border-emerald-200"
+                className="p-2 sm:p-2.5 rounded border border-emerald-200"
                 style={{ backgroundColor: 'rgba(236, 253, 245, 0.9)' }}
               >
                 <div className="flex items-center gap-1 font-bold text-emerald-950 text-[10.5px] sm:text-[11.5px] mb-1.5 border-b border-emerald-200 pb-0.5">
                   <span className="text-[#047857]">২.</span>
-                  <span>২০২৭ সালের পবিত্র ও অলঙ্ঘনীয় সংকল্প (শপথসমূহ):</span>
+                  <span>২০২৭ সালের পবিত্র ও অলঙ্ঘনীয় সংকল্প (শপথনামা):</span>
                 </div>
                 {pledges.length > 0 ? (
                   <ul className="space-y-1 text-stone-800 pl-0.5">
@@ -177,7 +218,7 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
 
               {/* Mandatory Penalty Clause */}
               <div
-                className="p-2 rounded-lg border border-red-200 text-stone-900 text-[10px] sm:text-[11px] leading-snug"
+                className="p-2 rounded border border-red-200 text-stone-900 text-[10px] sm:text-[11px] leading-snug"
                 style={{ backgroundColor: 'rgba(254, 242, 242, 0.9)' }}
               >
                 <span className="font-bold text-red-900">দণ্ডবিধি ও জরিমানা শর্ত: </span>
@@ -191,12 +232,12 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
             <div className="mt-4 pt-2 border-t border-stone-300 relative">
               {/* Circular Red Official Seal Stamp (Compact: 68px x 68px) */}
               <div
-                className="absolute right-3 sm:right-8 -top-5 sm:-top-6 z-10 select-none pointer-events-none transform -rotate-12"
+                className="absolute right-2 sm:right-6 -top-5 sm:-top-6 z-10 select-none pointer-events-none transform -rotate-12"
                 style={{ filter: 'drop-shadow(0 2px 3px rgba(220, 38, 38, 0.25))' }}
               >
                 <div
                   className="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] rounded-full border-[2px] border-dashed border-red-600 p-0.5 flex items-center justify-center"
-                  style={{ backgroundColor: 'rgba(254, 242, 242, 0.45)' }}
+                  style={{ backgroundColor: 'rgba(254, 242, 242, 0.5)' }}
                 >
                   <div className="w-full h-full rounded-full border-[1.5px] border-red-600 flex flex-col items-center justify-center text-center p-0.5">
                     <span className="text-[6.5px] sm:text-[7.5px] font-bold text-red-700 tracking-wider">
@@ -242,10 +283,17 @@ export const StampPaper = forwardRef<HTMLDivElement, StampPaperProps>(
               </div>
             </div>
 
+            {/* Authentic Slogan from Reference Image at Bottom */}
+            <div className="mt-3 pt-2 border-t border-stone-300 text-center">
+              <p className="text-[11px] sm:text-xs font-semibold text-stone-700 tracking-wide font-bengali-serif italic">
+                “দেশপ্রেমের শপথ নিন, দুর্নীতিকে বিদায় দিন”
+              </p>
+            </div>
+
             {/* Bottom App Watermark */}
-            <div className="mt-3 pt-1.5 border-t border-stone-200 text-center text-[9px] sm:text-[10px] text-stone-500 flex flex-col sm:flex-row items-center justify-between gap-1">
+            <div className="mt-1.5 text-center text-[9px] sm:text-[10px] text-stone-500 flex flex-col sm:flex-row items-center justify-between gap-1 opacity-80">
               <span>গণ-মজা ও অঙ্গীকার দলিল • ২০২৬-২০২৭</span>
-              <span className="font-mono text-emerald-800 opacity-90 font-semibold">{appUrl}</span>
+              <span className="font-mono text-emerald-800 font-semibold">{appUrl}</span>
             </div>
           </div>
         </div>
